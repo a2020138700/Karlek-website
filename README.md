@@ -32,7 +32,7 @@ Projeto escolar feito em PHP "puro", HTML, CSS e SQLite (sem frameworks).
 1. **Obter o projeto.** Clonar para dentro da pasta `www` do Laragon:
    ```
    cd C:\laragon\www
-   git clone --branch redesign <endereço-do-repositório> karlek
+   git clone https://github.com/a2020138700/Karlek-php.git karlek
    ```
    (Se receber um ZIP, extrair para `C:\laragon\www\karlek`.
    A pasta pode ter outro nome, por exemplo `karlek-teste`; nesse caso o site
@@ -105,8 +105,7 @@ database/                             karlek.db (a base SQLite), karlek-sqlite.s
   ferramentas/                        gerar-dados.php (migração do SQLite antigo; registo histórico, já não corre)
 uploads/                              Fotografias carregadas (pecas/ e colecoes/)
 tests/                                Testes automáticos em PHP (teste-*.php) e verificar.php (mini-biblioteca)
-docs/                                 Especificação e plano do redesign
-CLAUDE.md, DESIGN.md, OBJECTIVE.md, APRENDIZAGEM.md   Regras, design, objetivo e caderno de estudo
+DESIGN.md, OBJECTIVE.md, APRENDIZAGEM.md   Design, objetivo e caderno de estudo
 ```
 
 ## Resolução de problemas

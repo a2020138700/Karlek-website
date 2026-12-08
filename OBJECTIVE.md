@@ -11,7 +11,7 @@ Website para a **Kärlek**, marca portuguesa de moda feminina sediada no Soito (
 criada pela mãe do aluno. **Não é uma loja**: não vende nada, só mostra as coleções.
 
 O site começou como site estático (HTML + CSS, uma página por vestido) e foi refeito
-(branch `redesign`) em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
+em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
 **painel de administração** onde a dona da marca gere coleções, peças e fotografias.
 
 ## 2. Contexto escolar
@@ -19,7 +19,7 @@ O site começou como site estático (HTML + CSS, uma página por vestido) e foi 
 - Tipo de trabalho / disciplina: **a confirmar pelo aluno**
 - Prazo de entrega: **a confirmar pelo aluno**
 - Requisitos obrigatórios do professor: **o professor não deu enunciado**; o critério ficou
-  livre, por isso o âmbito foi decidido na especificação (`docs/superpowers/specs/`).
+  livre, por isso o âmbito foi decidido pelo aluno.
 - Critérios de avaliação: o professor avalia o **resultado** (o site). Na última apresentação
   o trabalho teve **2/4**: o professor achou o site "básico e feio" e espera mais de quem
   usa o Claude Code.
