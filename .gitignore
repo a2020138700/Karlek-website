@@ -1,0 +1,6 @@
+.superpowers/
+.claude/launch.json
+includes/config.php
+Thumbs.db
+desktop.ini
+tests/ficheiros/

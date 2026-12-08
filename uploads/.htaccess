@@ -1,0 +1,14 @@
+# Nunca executar PHP dentro de uploads/
+# (protegido com IfModule: em PHP-FPM/CGI a diretiva não existe e daria erro 500)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+# Sem listagem de pastas
+Options -Indexes
+# Bloquear extensões executáveis, sem distinguir maiúsculas (.PHP, .php5, .pht...)
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht)$">
+    Require all denied
+</FilesMatch>
