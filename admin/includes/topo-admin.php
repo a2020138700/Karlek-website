@@ -20,6 +20,7 @@ $flash = obter_flash();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($titulo_pagina) ?> | Administração Kärlek</title>
+    <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/base.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/admin.css')) ?>">
 </head>

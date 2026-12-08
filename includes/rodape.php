@@ -7,6 +7,7 @@ require_once __DIR__ . '/funcoes.php';
 <footer class="rodape">
     <div class="rodape__colunas">
         <div>
+            <img class="rodape__monograma" src="<?= e(url('assets/img/logo-karlek.svg')) ?>" alt="">
             <img src="<?= e(url('assets/img/karlek-nome.png')) ?>" alt="Kärlek">
             <p>Elegância com alma portuguesa.<br>Moda feminina criada no Soito, Sabugal.</p>
         </div>

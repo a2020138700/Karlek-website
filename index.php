@@ -33,7 +33,7 @@ $topo_transparente = (bool) $colecao; // só há herói por baixo do topo se exi
 require __DIR__ . '/includes/topo.php';
 ?>
 <?php if ($colecao): ?>
-<section class="heroi">
+<section class="heroi" style="--capa: url('<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>')">
     <img src="<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($colecao['nome']) ?>">
     <div class="heroi__texto">
         <span class="etiqueta"><?= e($colecao['estacao']) ?></span>
@@ -71,6 +71,7 @@ require __DIR__ . '/includes/topo.php';
 <?php endif; ?>
 
 <section class="seccao faixa-sobre">
+    <img class="monograma" src="<?= e(url('assets/img/logo-karlek.svg')) ?>" alt="">
     <span class="etiqueta">Sobre</span>
     <h2>Moda feminina com raízes no Soito</h2>
     <p>

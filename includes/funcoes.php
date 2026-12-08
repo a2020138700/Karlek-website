@@ -24,7 +24,11 @@ function foto_url(?string $ficheiro, string $pasta = 'pecas'): string
     if ($ficheiro === null || $ficheiro === '') {
         return url('assets/img/sem-foto.svg');
     }
-    return url('uploads/' . $pasta . '/' . $ficheiro);
+    // O "?v=" muda quando a foto muda, para o browser não mostrar uma versão antiga guardada em cache.
+    $caminho = 'uploads/' . $pasta . '/' . $ficheiro;
+    $real    = dirname(__DIR__) . '/' . $caminho;
+    $versao  = is_file($real) ? '?v=' . filemtime($real) : '';
+    return url($caminho) . $versao;
 }
 
 // Lê ?id=N do endereço; devolve null se não for um inteiro positivo.
