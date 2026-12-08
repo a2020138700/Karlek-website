@@ -76,3 +76,22 @@ function registar_atividade(PDO $pdo, string $descricao): void
     $pedido = $pdo->prepare('INSERT INTO atividade (descricao) VALUES (?)');
     $pedido->execute([$descricao]);
 }
+
+// Lê coordenadas escritas como "40.5373, -7.2675" (o formato que o Google Maps copia).
+// Aceita vírgula, ponto e vírgula ou só espaço a separar os dois números; os decimais levam ponto.
+// Devolve [latitude, longitude] ou null se o texto não for válido.
+function interpretar_coordenadas(string $texto): ?array
+{
+    $numero = '(-?\d{1,3}(?:\.\d+)?)';
+    $texto = trim($texto);
+    if (!preg_match('/^' . $numero . '\s*[,;]\s*' . $numero . '$/', $texto, $partes)
+        && !preg_match('/^' . $numero . '\s+' . $numero . '$/', $texto, $partes)) {
+        return null;
+    }
+    $latitude = (float) $partes[1];
+    $longitude = (float) $partes[2];
+    if ($latitude < -90 || $latitude > 90 || $longitude < -180 || $longitude > 180) {
+        return null;
+    }
+    return [$latitude, $longitude];
+}

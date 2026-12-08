@@ -3,6 +3,7 @@
 -- Datas em hora local (datetime('now','localtime')). Versão MySQL antiga: karlek.sql (já não usada).
 PRAGMA foreign_keys = ON;
 
+DROP TABLE IF EXISTS lojas;
 DROP TABLE IF EXISTS tentativas_login;
 DROP TABLE IF EXISTS atividade;
 DROP TABLE IF EXISTS fotos;
@@ -47,6 +48,18 @@ CREATE TABLE fotos (
     e_capa INTEGER NOT NULL DEFAULT 0,
     ordem INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (peca_id) REFERENCES pecas(id) ON DELETE CASCADE
+);
+
+CREATE TABLE lojas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    morada TEXT NOT NULL DEFAULT '',
+    cidade TEXT NOT NULL DEFAULT '',
+    telefone TEXT NOT NULL DEFAULT '',
+    latitude REAL NOT NULL CHECK (latitude BETWEEN -90 AND 90),
+    longitude REAL NOT NULL CHECK (longitude BETWEEN -180 AND 180),
+    ativa INTEGER NOT NULL DEFAULT 1 CHECK (ativa IN (0, 1)),
+    criado_em TEXT DEFAULT (datetime('now', 'localtime'))
 );
 
 CREATE TABLE atividade (
@@ -218,3 +231,8 @@ INSERT INTO fotos (peca_id, ficheiro, e_capa, ordem) VALUES (26, 'p26-2.webp', 0
 INSERT INTO fotos (peca_id, ficheiro, e_capa, ordem) VALUES (26, 'p26-3.webp', 0, 3);
 INSERT INTO fotos (peca_id, ficheiro, e_capa, ordem) VALUES (26, 'p26-4.webp', 0, 4);
 INSERT INTO administradores (email, palavra_passe_hash) VALUES ('admin@karlek.pt', '$2y$12$hLZ9lBC2jI8dbd919KVEn.IWgKu17xuD.O7nytJAdEsXSmWIzBxPm');
+
+-- Lojas de EXEMPLO (fictícias): a dona da marca substitui-as pelas verdadeiras no painel (Lojas).
+INSERT INTO lojas (nome, morada, cidade, telefone, latitude, longitude, ativa) VALUES ('Loja Exemplo Guarda (exemplo)', 'Rua de Exemplo, 10', 'Guarda', '', 40.5373, -7.2675, 1);
+INSERT INTO lojas (nome, morada, cidade, telefone, latitude, longitude, ativa) VALUES ('Loja Exemplo Sabugal (exemplo)', 'Praça de Exemplo, 3', 'Sabugal', '', 40.3515, -7.0885, 1);
+INSERT INTO lojas (nome, morada, cidade, telefone, latitude, longitude, ativa) VALUES ('Loja Exemplo Covilhã (exemplo)', 'Avenida de Exemplo, 25', 'Covilhã', '', 40.2810, -7.5040, 1);

@@ -38,6 +38,7 @@ em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
 | Lista de coleções publicadas (`colecoes.php`) | ✅ Feita |
 | Página de uma coleção com as suas peças (`colecao.php?id=N`) | ✅ Feita |
 | Página de uma peça com galeria e lightbox (`peca.php?id=N`) | ✅ Feita |
+| Página "Lojas" (`lojas.php`): mapa, lista e distância ao visitante | ✅ Feita (3 lojas de exemplo) |
 | Página 404 própria; 404 para ids inválidos e coleções em rascunho | ✅ Feita |
 | Visual "Editorial Champanhe", fontes locais, responsivo | ✅ Feita |
 | Base de dados SQLite (1 coleção, 26 peças, 126 fotos) + `karlek.db` | ✅ Feita |
@@ -47,6 +48,7 @@ em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
 | Painel: criar / editar / apagar peças | ✅ Feita |
 | Painel: envio de várias fotos (WebP), escolher capa, apagar fotos | ✅ Feita |
 | Painel: alterar a palavra-passe | ✅ Feita |
+| Painel: criar / editar / esconder / apagar lojas | ✅ Feita |
 | README de instalação, testado numa cópia limpa | ✅ Feita |
 | Testes automáticos (`tests/teste-*.php`) | ✅ Feitos e a passar |
 | Caderno de estudo `APRENDIZAGEM.md` (76 entradas) | ✅ Feito |

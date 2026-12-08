@@ -8,6 +8,7 @@ Projeto escolar feito em PHP "puro", HTML, CSS e SQLite (sem frameworks).
 
 **Site público**
 - Página inicial, Sobre Nós e Contactos.
+- Lojas: mapa com as lojas onde há peças Kärlek e distância até ao visitante.
 - Lista de coleções e página de cada coleção com as suas peças.
 - Página de cada peça com a galeria de fotografias.
 - Página de erro 404 própria.
@@ -85,6 +86,7 @@ php tests/teste-funcoes.php
 php tests/teste-csrf.php
 php tests/teste-sessao.php
 php tests/teste-upload.php
+php tests/teste-lojas.php
 ```
 
 Cada teste escreve as verificações que passaram/falharam e termina com um resumo.
@@ -95,6 +97,7 @@ O `teste-upload.php` precisa da extensão GD (passo 3).
 ```
 index.php, sobre.php, contactos.php   Páginas públicas
 colecoes.php, colecao.php, peca.php   Coleções e peças (lidas da base de dados)
+lojas.php                             Lojas: mapa (Leaflet + OpenStreetMap) e distância ao visitante
 404.php                               Página de erro
 admin/                                Painel de administração
   includes/                           Autenticação, CSRF, envio de imagens, topo/rodapé do painel
@@ -109,6 +112,9 @@ DESIGN.md, OBJECTIVE.md, APRENDIZAGEM.md   Design, objetivo e caderno de estudo
 ```
 
 ## Resolução de problemas
+
+- **O mapa da página "Lojas" não aparece:** o mapa (Leaflet e OpenStreetMap) vem da internet. Sem ligação
+  a página mostra só a lista de lojas. O resto do site funciona sem internet.
 
 - **A página `uploads/...` dá erro 500 (as fotos não aparecem):** o Apache pode não
   permitir `Options` num `.htaccess` (`AllowOverride`). Abrir `uploads/.htaccess` e

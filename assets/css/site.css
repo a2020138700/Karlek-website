@@ -135,6 +135,24 @@ h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
 .texto-pagina .ligacao-icone img { height: 22px; width: 22px; }
 .espaco-acima { margin-top: 30px; }
 
+/* ---------- Página de lojas ---------- */
+.lojas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding: 10px 60px 90px; align-items: start; }
+#mapa-lojas { height: 600px; background: var(--marfim-escuro); }
+.lojas__aviso { background: var(--marfim-escuro); color: var(--suave); padding: 30px; text-align: center; margin: 0; }
+.localizacao { margin-bottom: 26px; }
+.localizacao__estado { color: var(--suave); font-size: 14px; margin: 14px 0 0; min-height: 1.5em; }
+.lista-lojas { list-style: none; margin: 0; padding: 0; }
+.loja { padding: 22px 0; border-top: 1px solid var(--marfim-escuro); }
+.loja:last-child { border-bottom: 1px solid var(--marfim-escuro); }
+.loja h2 { font-size: 28px; line-height: 1.15; }
+.loja p { color: var(--suave); margin: 6px 0 0; }
+.loja a { color: var(--dourado); }
+.loja__distancia { display: block; margin-top: 8px; color: var(--dourado); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+.loja__acoes { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.loja__ver { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--texto); cursor: pointer; border-bottom: 1px solid var(--texto); }
+.loja__ver:hover { color: var(--dourado); border-color: var(--dourado); }
+.loja__acoes a { text-decoration: none; border-bottom: 1px solid var(--dourado); }
+
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--texto); color: #d8cfc3; padding: 60px 60px 30px; }
 .rodape__colunas { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
@@ -240,3 +258,8 @@ h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
 .faixa-sobre h2 { font-size: 40px; line-height: 1.15; margin: 12px 0 18px; }
 .faixa-sobre p { color: var(--suave); line-height: 1.8; margin-bottom: 28px; }
 .foto-grande img.sem-ampliar { cursor: default; }
+
+@media (max-width: 900px) {
+  .lojas { grid-template-columns: 1fr; padding: 10px 24px 60px; gap: 28px; }
+  #mapa-lojas { height: 360px; }
+}

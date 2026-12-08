@@ -1,6 +1,10 @@
-.superpowers/
 .claude/launch.json
 includes/config.php
 Thumbs.db
 desktop.ini
 tests/ficheiros/
+# Ficheiros de trabalho com o Claude Code (não vão para o GitHub)
+CLAUDE.md
+.claude/
+.superpowers/
+docs/

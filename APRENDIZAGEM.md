@@ -131,6 +131,12 @@ Entradas de tipo **antes → depois** contam a história de algo que mudou no re
 - [75. Remover o site antigo com `git rm`](#75-remover-o-site-antigo-com-git-rm)
 - [76. Histórico — o que mudou do site antigo para o redesign (antes → depois)](#76-histórico--o-que-mudou-do-site-antigo-para-o-redesign-antes--depois)
 
+**Parte 9 — Lojas e mapa**
+
+- [80. Leaflet e OpenStreetMap — um mapa na página, carregado de uma CDN](#80-leaflet-e-openstreetmap--um-mapa-na-página-carregado-de-uma-cdn)
+- [81. Localização do visitante e distância em linha reta (`navigator.geolocation` e Haversine)](#81-localização-do-visitante-e-distância-em-linha-reta-navigatorgeolocation-e-haversine)
+- [82. A tabela `lojas`, o tipo `REAL` e as coordenadas (`CHECK` e `preg_match`)](#82-a-tabela-lojas-o-tipo-real-e-as-coordenadas-check-e-preg_match)
+
 **[Registo cronológico](#registo-cronológico)** (no fim do ficheiro)
 
 ---
@@ -792,6 +798,48 @@ Entradas de tipo **antes → depois** contam a história de algo que mudou no re
 
 ---
 
+# Parte 9 — Lojas e mapa
+
+### 80. Leaflet e OpenStreetMap — um mapa na página, carregado de uma CDN
+- **O quê:** o **Leaflet** é uma biblioteca de JavaScript gratuita que desenha mapas. O **OpenStreetMap** (OSM) é o mapa livre, feito por voluntários, de onde vêm as imagens do mapa ("tiles"). Uma **CDN** (aqui, jsDelivr) é um servidor público que fornece ficheiros de bibliotecas.
+- **Onde está:** `lojas.php` (as linhas `<link>` e `<script>` do Leaflet e o `<div id="mapa-lojas">`) e `assets/js/lojas.js` (`L.map`, `L.tileLayer`, `L.marker`).
+- **Como funciona:** o Leaflet cria o mapa dentro do `<div>`; o `L.tileLayer` pede ao OSM os quadrados do mapa; cada loja é um `L.marker([latitude, longitude])` com um popup (nome e morada); o `fitBounds` ajusta o zoom para mostrar todas as lojas. O texto do popup é montado com `textContent` (e não `innerHTML`) para um nome de loja malicioso nunca virar código.
+- **Porquê esta escolha:** o mapa do Google precisa de chave de API e de conta; o Leaflet + OSM é grátis e não precisa de nada. Alternativas que pensei: um `<iframe>` do Google Maps por loja (não mostra as lojas todas juntas, nem dá distâncias) e só uma lista com ligações (mais pobre). Carrego o Leaflet da CDN porque o mapa precisa de internet de qualquer forma; o resto do site continua a funcionar sem internet. Sem internet, o `lojas.js` repara que `L` não existe, esconde o mapa e mostra só a lista.
+- **Para que serve no projeto:** mostrar onde se encontram as peças da Kärlek.
+- **Como explicar ao professor:** "Uso o Leaflet com o OpenStreetMap porque é gratuito e não precisa de chave. Cada loja da base de dados é um marcador. Se não houver internet, a página mostra a lista na mesma."
+- **Perguntas possíveis:**
+  - *Porque não o Google Maps?* Precisa de chave de API (e pode ser pago); o OSM é livre.
+  - *O que é uma CDN?* Um servidor público com bibliotecas, para não termos de as guardar no projeto.
+  - *O que acontece sem internet?* O mapa não carrega, mas a lista e os botões "Abrir no Google Maps" funcionam.
+  - *Que risco tem carregar JavaScript de outro site?* Confiamos nesse site; para o reduzir, uma versão futura pode guardar o Leaflet na pasta `assets/` ou usar a verificação de integridade (SRI).
+
+### 81. Localização do visitante e distância em linha reta (`navigator.geolocation` e Haversine)
+- **O quê:** `navigator.geolocation` é a parte do browser que dá a posição do visitante (só depois de ele autorizar). A **fórmula de Haversine** calcula a distância em linha reta entre dois pontos da Terra a partir das coordenadas.
+- **Onde está:** `assets/js/lojas.js` (`distanciaKm`, `textoDistancia`, `mostrarDistancias`) e o botão "Usar a minha localização" em `lojas.php`.
+- **Como funciona:** o clique chama `getCurrentPosition`; o browser pede autorização e devolve latitude e longitude. Para cada loja, `distanciaKm` usa o raio da Terra (6371 km) e senos e cossenos dos ângulos. Depois a lista ordena-se com `sort` pela distância e cada `<li>` é movido com `appendChild`. Os dados de cada loja vão no HTML em atributos `data-lat` e `data-lon`, que o JavaScript lê com `li.dataset.lat`.
+- **Porquê esta escolha:** a distância por estrada precisa de um serviço pago (o Google Maps cobra) e de chave; a linha reta chega para dizer "a 18 km", e o botão "Abrir no Google Maps" dá o trajeto exato. A localização só se pede quando o visitante carrega no botão, nunca ao abrir a página.
+- **Para que serve no projeto:** o visitante vê qual é a loja mais próxima.
+- **Como verifiquei:** a função deu 274,3 km entre Lisboa e o Porto (o valor real ronda os 274 km) e 0 km para o mesmo ponto; com uma posição simulada, a lista ordenou-se da loja mais perto para a mais longe; recusar a autorização mostra uma mensagem, sem erros.
+- **Como explicar ao professor:** "Peço a localização só quando o visitante carrega no botão. Calculo a distância em linha reta com a fórmula de Haversine e ordeno a lista. Para o caminho por estrada, o botão abre o Google Maps."
+- **Perguntas possíveis:**
+  - *Porque é que a distância não é por estrada?* Precisava de um serviço pago; a linha reta é uma aproximação honesta e está escrita como tal.
+  - *Funciona em qualquer endereço?* O browser só dá a localização em `https://` ou em `localhost`; num endereço `http://192...` é bloqueada.
+  - *Guardas a localização do visitante?* Não: fica só no browser, nada é enviado nem guardado.
+
+### 82. A tabela `lojas`, o tipo `REAL` e as coordenadas (`CHECK` e `preg_match`)
+- **O quê:** a tabela `lojas` guarda cada loja (nome, morada, cidade, telefone, latitude, longitude e se está visível). As coordenadas são números com casas decimais, por isso o tipo é `REAL`. A função `interpretar_coordenadas()` lê o texto que a dona da marca cola no painel.
+- **Onde está:** `database/karlek-sqlite.sql` e `karlek.db` (tabela e 3 lojas de exemplo), `includes/funcoes.php` (`interpretar_coordenadas`), `admin/lojas.php`, `admin/loja-editar.php`, `admin/loja-apagar.php` e `tests/teste-lojas.php`.
+- **Como funciona:** o Google Maps copia as coordenadas como `40.5373, -7.2675`. A função usa uma **expressão regular** (`preg_match`) que aceita dois números separados por vírgula, ponto e vírgula ou espaço, e recusa tudo o resto (texto, três números, latitude acima de 90, longitude acima de 180). A própria tabela também recusa valores impossíveis, com `CHECK (latitude BETWEEN -90 AND 90)`. As páginas do painel seguem o mesmo modelo das coleções: formulário com token CSRF, validação no servidor, `INSERT`/`UPDATE`/`DELETE` preparados, mensagem flash e registo de atividade.
+- **Porquê esta escolha:** um só campo "coordenadas" é mais fácil para a dona do que dois campos, e validar no PHP **e** na base é uma dupla proteção. Procurar a morada por nome (geocodificação) precisaria de um serviço externo; ficou de fora.
+- **Para que serve no projeto:** a dona da marca gere as lojas sozinha, sem tocar em código.
+- **Como explicar ao professor:** "A tabela `lojas` tem latitude e longitude como `REAL`. No painel, a dona cola as coordenadas do Google Maps e o PHP valida-as com uma expressão regular; a base ainda recusa valores fora do intervalo com `CHECK`."
+- **Perguntas possíveis:**
+  - *O que é uma expressão regular?* Um padrão para reconhecer texto; aqui, "um número, um separador, outro número".
+  - *Porque validar também na base?* Se alguém escrever na base por outro caminho (como o DB Browser), os `CHECK` continuam a proteger os dados.
+  - *Porque é que as 3 lojas são "(exemplo)"?* São fictícias; a dona substitui-as pelas verdadeiras.
+
+---
+
 # Registo cronológico
 
 Cada alteração feita ao projeto, por ordem. Formato: **quando — o quê — entradas relacionadas.**
@@ -815,3 +863,4 @@ Cada alteração feita ao projeto, por ordem. Formato: **quando — o quê — e
 - **Revisão final (2026-12-04)** — Tabelas do painel a deslizar em ecrãs estreitos, pastas `tests/` e `database/` fechadas ao browser, imagem fixa da página Contactos, validação do intervalo da ordem, constante do tempo de sessão. → 37, 50, 77
 - **Mudança de servidor (2026-12-07)** — O professor pediu o Laragon em vez do XAMPP: atualizados `README.md`, `CLAUDE.md` e `OBJECTIVE.md`. → 78
 - **Passagem para SQLite (2026-12-07)** — O professor pediu SQLite: nova ligação PDO, `config.php`, datas do limite de login, `karlek.db` (e `karlek-sqlite.sql`) no Git, documentação atualizada; testado no browser/linha de comandos. → 7, 9–13, 18, 24, 38, 41, 74, 79
+- **Lojas e mapa (2026-12-08)** — Nova secção "Onde comprar": tabela `lojas` (com 3 exemplos), página pública com mapa Leaflet + OpenStreetMap, distância em linha reta e ordenação por proximidade, gestão no painel e testes. → 80, 81, 82

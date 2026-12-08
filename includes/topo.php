@@ -1,7 +1,7 @@
 <?php
 // Topo comum a todas as páginas públicas.
 // Antes de incluir, a página define: $titulo_pagina (obrigatório), $descricao_pagina (opcional),
-// $pagina_ativa ('inicio'|'colecoes'|'sobre'|'contactos'|'') e $topo_transparente (bool, opcional).
+// $pagina_ativa ('inicio'|'colecoes'|'lojas'|'sobre'|'contactos'|'') e $topo_transparente (bool, opcional).
 require_once __DIR__ . '/funcoes.php';
 
 $titulo_pagina      = $titulo_pagina ?? 'Kärlek';
@@ -12,6 +12,7 @@ $topo_transparente  = $topo_transparente ?? false;
 $itens_menu = [
     'inicio'    => ['Início', 'index.php'],
     'colecoes'  => ['Coleções', 'colecoes.php'],
+    'lojas'     => ['Lojas', 'lojas.php'],
     'sobre'     => ['Sobre', 'sobre.php'],
     'contactos' => ['Contactos', 'contactos.php'],
 ];

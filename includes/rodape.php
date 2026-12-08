@@ -13,6 +13,7 @@ require_once __DIR__ . '/funcoes.php';
         <div>
             <h4>Explorar</h4>
             <a href="<?= e(url('colecoes.php')) ?>">Coleções</a>
+            <a href="<?= e(url('lojas.php')) ?>">Onde comprar</a>
             <a href="<?= e(url('sobre.php')) ?>">Sobre Nós</a>
             <a href="<?= e(url('contactos.php')) ?>">Contactos</a>
         </div>
