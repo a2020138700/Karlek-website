@@ -54,6 +54,6 @@ require __DIR__ . '/includes/topo.php';
 </section>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="<?= e(url('assets/js/lojas.js')) ?>" defer></script>
+<script src="<?= e(url('assets/js/lojas.js')) ?>?v=<?= (int) @filemtime(__DIR__ . '/assets/js/lojas.js') ?>" defer></script>
 <?php endif; ?>
 <?php require __DIR__ . '/includes/rodape.php'; ?>

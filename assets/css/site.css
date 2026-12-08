@@ -136,22 +136,26 @@ h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
 .espaco-acima { margin-top: 30px; }
 
 /* ---------- Página de lojas ---------- */
-.lojas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding: 10px 60px 90px; align-items: start; }
-#mapa-lojas { height: 600px; background: var(--marfim-escuro); }
+.lojas { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; padding: 10px 60px 100px; align-items: start; max-width: 1400px; margin: 0 auto; }
+.lojas__mapa { position: sticky; top: 24px; }
+#mapa-lojas { height: 620px; background: var(--marfim-escuro); border: 1px solid var(--marfim-escuro); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .35); }
 .lojas__aviso { background: var(--marfim-escuro); color: var(--suave); padding: 30px; text-align: center; margin: 0; }
-.localizacao { margin-bottom: 26px; }
-.localizacao__estado { color: var(--suave); font-size: 14px; margin: 14px 0 0; min-height: 1.5em; }
-.lista-lojas { list-style: none; margin: 0; padding: 0; }
-.loja { padding: 22px 0; border-top: 1px solid var(--marfim-escuro); }
-.loja:last-child { border-bottom: 1px solid var(--marfim-escuro); }
+.localizacao { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--marfim-escuro); }
+.localizacao .botao { width: 100%; text-align: center; background: var(--texto); border-color: var(--texto); cursor: pointer; font-family: inherit; }
+.localizacao .botao:hover { background: var(--dourado); border-color: var(--dourado); color: #fff; }
+.localizacao__estado { color: var(--suave); font-size: 14px; margin: 14px 0 0; min-height: 1.5em; text-align: center; }
+.lista-lojas { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.loja { background: #fff; padding: 26px 28px; border-left: 2px solid var(--dourado-claro); box-shadow: 0 10px 28px -20px rgba(0, 0, 0, .3); transition: transform .3s, border-color .3s; }
+.loja:hover { transform: translateX(4px); border-left-color: var(--dourado); }
 .loja h2 { font-size: 28px; line-height: 1.15; }
-.loja p { color: var(--suave); margin: 6px 0 0; }
+.loja p { color: var(--suave); margin: 6px 0 0; font-size: 15px; }
 .loja a { color: var(--dourado); }
-.loja__distancia { display: block; margin-top: 8px; color: var(--dourado); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
-.loja__acoes { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-.loja__ver { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--texto); cursor: pointer; border-bottom: 1px solid var(--texto); }
+.loja__distancia { display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--marfim); color: var(--dourado); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+.loja__distancia[hidden] { display: none; }
+.loja__acoes { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.loja__ver { background: none; border: 0; padding: 0 0 3px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--texto); cursor: pointer; border-bottom: 1px solid var(--texto); }
 .loja__ver:hover { color: var(--dourado); border-color: var(--dourado); }
-.loja__acoes a { text-decoration: none; border-bottom: 1px solid var(--dourado); }
+.loja__acoes a { text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid var(--dourado); }
 
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--texto); color: #d8cfc3; padding: 60px 60px 30px; }
@@ -261,5 +265,6 @@ h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
 
 @media (max-width: 900px) {
   .lojas { grid-template-columns: 1fr; padding: 10px 24px 60px; gap: 28px; }
+  .lojas__mapa { position: static; }
   #mapa-lojas { height: 360px; }
 }

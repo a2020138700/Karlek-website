@@ -26,8 +26,8 @@ $itens_menu = [
 <?php if ($descricao_pagina !== ''): ?>
     <meta name="description" content="<?= e($descricao_pagina) ?>">
 <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(url('assets/css/base.css')) ?>">
-    <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/base.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/base.css') ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/site.css') ?>">
 </head>
 <body>
 <header class="topo<?= $topo_transparente ? ' topo--transparente' : '' ?>">
