@@ -31,8 +31,9 @@ $itens_menu = [
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/site.css') ?>">
 </head>
 <body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo<?= $topo_transparente ? ' topo--transparente' : '' ?>">
-    <a href="<?= e(url('index.php')) ?>"><img src="<?= e(url('assets/img/karlek-nome.png')) ?>" alt="Kärlek"></a>
+    <a href="<?= e(url('index.php')) ?>"><img src="<?= e(url('assets/img/karlek-nome.png')) ?>" alt="Kärlek" width="2172" height="724"></a>
     <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span></button>
     <nav class="menu" id="menu-principal" aria-label="Menu principal">
 <?php foreach ($itens_menu as $chave => [$texto, $destino]): ?>
@@ -40,4 +41,4 @@ $itens_menu = [
 <?php endforeach; ?>
     </nav>
 </header>
-<main>
+<main id="conteudo">

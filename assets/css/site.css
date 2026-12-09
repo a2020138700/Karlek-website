@@ -5,7 +5,7 @@
 * { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--marfim); color: var(--texto); font-family: var(--fonte-texto); font-weight: 400; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
 
@@ -276,4 +276,14 @@ h1, h2, h3, h4 { font-family: var(--fonte-titulo); font-weight: 300; }
   .lojas { grid-template-columns: 1fr; padding: 10px 24px 60px; gap: 28px; }
   .lojas__mapa { position: static; }
   #mapa-lojas { height: 360px; }
+}
+
+/* ---------- Acessibilidade ---------- */
+/* Link para saltar o menu: fica fora do ecrã até receber o foco (Tab). */
+.saltar { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--texto); color: var(--marfim); padding: 10px 16px; }
+.saltar:focus { left: 8px; }
+
+/* Quem pede menos movimento no sistema não vê animações nem transições. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; scroll-behavior: auto; }
 }

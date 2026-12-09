@@ -137,6 +137,12 @@ Entradas de tipo **antes → depois** contam a história de algo que mudou no re
 - [81. Localização do visitante e distância em linha reta (`navigator.geolocation` e Haversine)](#81-localização-do-visitante-e-distância-em-linha-reta-navigatorgeolocation-e-haversine)
 - [82. A tabela `lojas`, o tipo `REAL` e as coordenadas (`CHECK` e `preg_match`)](#82-a-tabela-lojas-o-tipo-real-e-as-coordenadas-check-e-preg_match)
 
+**Parte 10 — Pesquisa no painel e acabamentos visuais**
+
+- [83. Pesquisa e filtro na lista de peças (GET, `LIKE` e consulta com condições)](#83-pesquisa-e-filtro-na-lista-de-peças-get-like-e-consulta-com-condições)
+- [84. Cache do browser e o `?v=` nas fotos e no CSS](#84-cache-do-browser-e-o-v-nas-fotos-e-no-css)
+- [85. Logo em SVG, favicon e herói com foto vertical (CSS)](#85-logo-em-svg-favicon-e-herói-com-foto-vertical-css)
+
 **[Registo cronológico](#registo-cronológico)** (no fim do ficheiro)
 
 ---
@@ -838,6 +844,44 @@ Entradas de tipo **antes → depois** contam a história de algo que mudou no re
   - *Porque validar também na base?* Se alguém escrever na base por outro caminho (como o DB Browser), os `CHECK` continuam a proteger os dados.
   - *Porque é que as 3 lojas são "(exemplo)"?* São fictícias; a dona substitui-as pelas verdadeiras.
 
+# Parte 10 — Pesquisa no painel e acabamentos visuais
+
+### 83. Pesquisa e filtro na lista de peças (GET, `LIKE` e consulta com condições)
+- **O quê:** a página "Todas as peças" do painel mostra as peças de todas as coleções e deixa pesquisar pelo nome e escolher uma coleção. A pesquisa fica no endereço (`todas-pecas.php?q=vestido&colecao=1`).
+- **Onde está:** `admin/todas-pecas.php`, o item novo em `admin/includes/topo-admin.php` e os estilos `.filtros` em `assets/css/admin.css`.
+- **Como funciona:** o formulário usa o método **GET**, porque só lê dados (não altera nada, por isso não precisa de token CSRF). O PHP começa com a consulta base (`JOIN` com as coleções e `LEFT JOIN` com as fotos) e **só acrescenta** `WHERE p.nome LIKE ?` e/ou `WHERE p.colecao_id = ?` se o utilizador preencheu esse filtro. Os valores vão sempre em `?` (consulta preparada), nunca colados ao texto SQL. No `LIKE`, o `addcslashes` faz com que um `%` ou `_` escrito pelo utilizador seja procurado como texto normal.
+- **Porquê esta escolha:** é pouco código e fica fácil de explicar. Com `GET` o endereço pode ser guardado ou partilhado. Pesquisar tudo no PHP seria mais lento do que deixar a base filtrar.
+- **Para que serve no projeto:** quando houver muitas peças e coleções, a dona encontra uma peça em segundos, sem abrir coleção a coleção.
+- **Como explicar ao professor:** "A lista junta as peças com a coleção e a foto de capa. Se o utilizador escreve um nome, acrescento um `LIKE` à consulta; se escolhe uma coleção, acrescento outro `WHERE`. Os valores vão como parâmetros, por isso não há injeção de SQL."
+- **Perguntas possíveis:**
+  - *Porque GET e não POST?* Pesquisar só lê dados e o endereço fica partilhável; o POST usa-se quando se altera algo.
+  - *O que impede a injeção de SQL?* Os valores vão em `?` numa consulta preparada; o utilizador nunca escreve SQL.
+  - *Porque é que "5" encontra 3 peças?* O `LIKE '%5%'` encontra o 5 em "Vestido 5", "Vestido 15" e "Vestido 25".
+  - *A pesquisa ignora acentos?* Não. Ignora maiúsculas e minúsculas, mas "vestído" não encontra "vestido".
+
+### 84. Cache do browser e o `?v=` nas fotos e no CSS
+- **O quê:** o browser guarda ficheiros (CSS, JavaScript, fotos) para o site abrir mais depressa. Se um ficheiro mudar mas tiver o mesmo nome, o browser pode continuar a mostrar o antigo. Por isso o endereço leva um número no fim: `site.css?v=1796759205`.
+- **Onde está:** `includes/topo.php` (CSS), `lojas.php` (JavaScript) e `foto_url()` em `includes/funcoes.php` (fotos).
+- **Como funciona:** o PHP lê a data de modificação do ficheiro com `filemtime()` e acrescenta-a ao endereço. Se o ficheiro mudar, a data muda, o endereço muda e o browser vai buscar a versão nova. Se não mudar, continua a usar a que já tem.
+- **Porquê esta escolha:** é a solução mais simples e não precisa de ferramentas extra. Sem isto, depois de trocar a foto da coleção o site continuava a mostrar a antiga.
+- **Para que serve no projeto:** quando a dona troca uma foto no painel, o site mostra logo a nova.
+- **Como explicar ao professor:** "O endereço da foto leva a data do ficheiro. Quando a foto muda, o endereço muda e o browser descarrega-a outra vez."
+- **Perguntas possíveis:**
+  - *O que é a cache?* Uma cópia que o browser guarda para não descarregar tudo de cada vez.
+  - *E se o ficheiro não existir?* `is_file()` verifica primeiro; sem ficheiro, o endereço fica sem `?v=`.
+
+### 85. Logo em SVG, favicon e herói com foto vertical (CSS)
+- **O quê:** o logo KK foi redesenhado em **SVG** (formas geométricas), que fica nítido em qualquer tamanho. É usado no separador do browser (favicon), no rodapé e na secção "Sobre". O herói da página inicial mostra a foto vertical inteira à direita, com a mesma foto desfocada como fundo.
+- **Onde está:** `assets/img/logo-karlek.svg`, `assets/img/favicon.svg`, `includes/topo.php` (`<link rel="icon">`), `includes/rodape.php` e `.heroi` em `assets/css/site.css`.
+- **Como funciona:** um SVG é texto que descreve formas, por isso não perde qualidade ao ampliar. O favicon tem uma regra `prefers-color-scheme: dark` para ficar claro quando o browser está em modo escuro. No herói, `background: var(--capa)` com `filter: blur()` cria o fundo desfocado (a foto vem de uma variável CSS definida no PHP) e a foto principal usa `height: 100%` com `object-fit: cover`. Para os cartões das coleções, `aspect-ratio: 4 / 5` mantém a forma vertical.
+- **Porquê esta escolha:** as fotos são verticais e um herói horizontal cortava tudo menos a cara. Mostrar a foto inteira valoriza a roupa, que é o produto.
+- **Para que serve no projeto:** o site fica mais profissional e a marca aparece em mais sítios.
+- **Como explicar ao professor:** "As fotos da marca são verticais, por isso o herói mostra a foto inteira e usa a mesma foto desfocada como fundo. O logo é um SVG, que não perde qualidade."
+- **Perguntas possíveis:**
+  - *O que é um SVG?* Uma imagem feita de formas descritas em texto; fica nítida em qualquer tamanho.
+  - *O que é `object-fit: cover`?* Faz a foto preencher a caixa sem se deformar, cortando o que sobra.
+  - *Porque desfocar o fundo?* Para o ecrã largo não ficar com faixas vazias, sem esticar a foto.
+
 ---
 
 # Registo cronológico
@@ -864,3 +908,4 @@ Cada alteração feita ao projeto, por ordem. Formato: **quando — o quê — e
 - **Mudança de servidor (2026-12-07)** — O professor pediu o Laragon em vez do XAMPP: atualizados `README.md`, `CLAUDE.md` e `OBJECTIVE.md`. → 78
 - **Passagem para SQLite (2026-12-07)** — O professor pediu SQLite: nova ligação PDO, `config.php`, datas do limite de login, `karlek.db` (e `karlek-sqlite.sql`) no Git, documentação atualizada; testado no browser/linha de comandos. → 7, 9–13, 18, 24, 38, 41, 74, 79
 - **Lojas e mapa (2026-12-08)** — Nova secção "Onde comprar": tabela `lojas` (com 3 exemplos), página pública com mapa Leaflet + OpenStreetMap, distância em linha reta e ordenação por proximidade, gestão no painel e testes. → 80, 81, 82
+- **Painel, logo e capa (2026-12-08 e 2026-12-09)** — Novo herói com foto vertical, logo KK em SVG (separador, rodapé e Sobre), nova foto de capa, cartões de coleção verticais, `?v=` nas fotos e no CSS, e página "Todas as peças" com pesquisa e filtro. → 83, 84, 85

@@ -16,7 +16,7 @@ em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
 
 ## 2. Contexto escolar
 
-- Tipo de trabalho / disciplina: **a confirmar pelo aluno**
+- Disciplina: **Aplicações Web** · Docente: **Paulo Soares** · Aluno: **Pedro Soares de Marcos, nº 2020138700**
 - Prazo de entrega: **a confirmar pelo aluno**
 - Requisitos obrigatórios do professor: **o professor não deu enunciado**; o critério ficou
   livre, por isso o âmbito foi decidido pelo aluno.
@@ -25,8 +25,7 @@ em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
   usa o Claude Code.
 - Formato de entrega: **GitHub** — o professor clona o repositório
   e corre o site sozinho (a base SQLite já vem no projeto) (passos no `README.md`). **Apresentação ao vivo**, no portátil do aluno (Laragon).
-- Trabalho individual ou em grupo: **individual** (projeto do aluno para a marca da mãe);
-  a confirmar pelo aluno se a disciplina o exigir de outra forma.
+- Trabalho individual ou em grupo: **individual** (confirmado pelo aluno).
 
 ## 3. Estado atual das funcionalidades
 
@@ -47,11 +46,12 @@ em **PHP + SQLite**, com um visual novo ("Editorial Champanhe") e um
 | Painel: criar / editar / publicar / apagar coleções | ✅ Feita |
 | Painel: criar / editar / apagar peças | ✅ Feita |
 | Painel: envio de várias fotos (WebP), escolher capa, apagar fotos | ✅ Feita |
+| Painel: lista de todas as peças com pesquisa e filtro por coleção | ✅ Feita |
 | Painel: alterar a palavra-passe | ✅ Feita |
 | Painel: criar / editar / esconder / apagar lojas | ✅ Feita |
 | README de instalação, testado numa cópia limpa | ✅ Feita |
 | Testes automáticos (`tests/teste-*.php`) | ✅ Feitos e a passar |
-| Caderno de estudo `APRENDIZAGEM.md` (76 entradas) | ✅ Feito |
+| Caderno de estudo `APRENDIZAGEM.md` (85 entradas) | ✅ Feito |
 
 ## 4. Âmbito final (o que foi entregue)
 

@@ -50,7 +50,7 @@ require __DIR__ . '/includes/topo.php';
     <div class="miniaturas">
 <?php foreach ($fotos as $i => $ficheiro): ?>
         <button type="button" aria-label="Ver foto <?= $i + 1 ?> de <?= count($fotos) ?>">
-            <img src="<?= e(foto_url($ficheiro)) ?>" alt="<?= e($peca['nome']) ?>, foto <?= $i + 1 ?>"<?= $i === 0 ? ' class="ativa"' : ' loading="lazy"' ?>>
+            <img width="800" height="1200" src="<?= e(foto_url($ficheiro)) ?>" alt="<?= e($peca['nome']) ?>, foto <?= $i + 1 ?>"<?= $i === 0 ? ' class="ativa"' : ' loading="lazy"' ?>>
         </button>
 <?php endforeach; ?>
     </div>
@@ -61,11 +61,11 @@ require __DIR__ . '/includes/topo.php';
     <div class="foto-grande">
 <?php if ($fotos): ?>
         <button type="button" class="abrir-lightbox" aria-label="Ampliar foto de <?= e($peca['nome']) ?>">
-            <img src="<?= e(foto_url($fotos[0])) ?>" alt="<?= e($peca['nome']) ?>">
+            <img width="800" height="1200" src="<?= e(foto_url($fotos[0])) ?>" alt="<?= e($peca['nome']) ?>">
             <span class="lupa">⤢ ampliar</span>
         </button>
 <?php else: ?>
-        <img class="sem-ampliar" src="<?= e(foto_url(null)) ?>" alt="<?= e($peca['nome']) ?>">
+        <img width="800" height="1200" class="sem-ampliar" src="<?= e(foto_url(null)) ?>" alt="<?= e($peca['nome']) ?>">
 <?php endif; ?>
     </div>
 
@@ -110,7 +110,7 @@ require __DIR__ . '/includes/topo.php';
     <button type="button" class="lightbox__anterior" aria-label="Foto anterior">&#8249;</button>
     <button type="button" class="lightbox__seguinte" aria-label="Foto seguinte">&#8250;</button>
 <?php endif; ?>
-    <img src="<?= e(foto_url($fotos[0])) ?>" alt="<?= e($peca['nome']) ?>">
+    <img width="800" height="1200" src="<?= e(foto_url($fotos[0])) ?>" alt="<?= e($peca['nome']) ?>">
 </div>
 <?php endif; ?>
 <?php require __DIR__ . '/includes/rodape.php'; ?>

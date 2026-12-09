@@ -4,6 +4,16 @@ Site de apresentação da marca de moda portuguesa **Kärlek**, com uma área de
 administração onde a dona da marca gere as coleções, as peças e as fotografias.
 Projeto escolar feito em PHP "puro", HTML, CSS e SQLite (sem frameworks).
 
+**Disciplina:** Aplicações Web · **Docente:** Paulo Soares · **Trabalho individual**
+**Autor:** Pedro Soares de Marcos (nº 2020138700)
+**Repositório:** https://github.com/a2020138700/Karlek-php
+
+## Uso de inteligência artificial
+
+O código foi desenvolvido com a ajuda do **Claude Code** (assistente de IA da Anthropic).
+O autor reviu, testou e estudou o código para o conseguir explicar e defender; as decisões
+sobre o site (marca, fotografias, funcionalidades e aspeto) são do autor.
+
 ## Funcionalidades
 
 **Site público**
@@ -20,6 +30,7 @@ Projeto escolar feito em PHP "puro", HTML, CSS e SQLite (sem frameworks).
 - Criar, editar, publicar/ocultar e apagar coleções.
 - Criar, editar e apagar peças; enviar várias fotografias de uma vez
   (convertidas para WebP), escolher a capa e apagar fotos.
+- Lista de todas as peças, com pesquisa por nome e filtro por coleção.
 - Alterar a palavra-passe.
 
 ## Requisitos

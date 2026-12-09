@@ -1,6 +1,6 @@
 <?php
 // Topo comum às páginas do admin: abre o HTML, mostra a barra lateral e o flash.
-// Antes de incluir, a página define $titulo_pagina e $menu_ativo ('dashboard'|'colecoes'|'lojas'|'palavra-passe').
+// Antes de incluir, a página define $titulo_pagina e $menu_ativo ('dashboard'|'colecoes'|'pecas'|'lojas'|'palavra-passe').
 // A página tem de ter incluído so-admin.php (sessão iniciada e funcoes.php/csrf.php carregados).
 $titulo_pagina = $titulo_pagina ?? 'Painel';
 $menu_ativo = $menu_ativo ?? '';
@@ -8,6 +8,7 @@ $menu_ativo = $menu_ativo ?? '';
 $itens_menu_admin = [
     'dashboard'     => ['Dashboard', 'admin/dashboard.php'],
     'colecoes'      => ['Coleções', 'admin/colecoes.php'],
+    'pecas'         => ['Todas as peças', 'admin/todas-pecas.php'],
     'lojas'         => ['Lojas', 'admin/lojas.php'],
     'palavra-passe' => ['Palavra-passe', 'admin/palavra-passe.php'],
 ];

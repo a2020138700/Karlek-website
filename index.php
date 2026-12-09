@@ -34,7 +34,7 @@ require __DIR__ . '/includes/topo.php';
 ?>
 <?php if ($colecao): ?>
 <section class="heroi" style="--capa: url('<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>')">
-    <img src="<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($colecao['nome']) ?>">
+    <img width="800" height="1200" src="<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($colecao['nome']) ?>" fetchpriority="high">
     <div class="heroi__texto">
         <span class="etiqueta"><?= e($colecao['estacao']) ?></span>
         <h1><?= e($colecao['nome']) ?></h1>
@@ -53,7 +53,7 @@ require __DIR__ . '/includes/topo.php';
 <?php foreach ($destaques as $peca): ?>
         <figure>
             <a href="<?= e(url('peca.php?id=' . (int) $peca['id'])) ?>">
-                <img src="<?= e(foto_url($peca['capa'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
+                <img width="800" height="1200" src="<?= e(foto_url($peca['capa'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
             </a>
             <figcaption><?= e($peca['nome']) ?><span><?= e($colecao['nome']) ?></span></figcaption>
         </figure>

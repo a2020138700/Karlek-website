@@ -122,3 +122,10 @@ body.admin { margin: 0; background: #fbf9f6; color: var(--texto); font-family: v
 .ajuda { color: var(--suave); font-size: 13px; margin: -10px 0 18px; }
 .estado--sim { background: #e3efe5; color: var(--verde); }
 .estado--nao { background: #eee; color: #777; }
+
+/* ---------- Filtros da lista de peças ---------- */
+.filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+.filtros label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); margin-bottom: 6px; }
+.filtros input, .filtros select { border: 1px solid #ddd3c5; background: #fff; padding: 11px 12px; font: inherit; min-width: 220px; height: 46px; box-sizing: border-box; }
+.filtros input:focus, .filtros select:focus { outline: 2px solid var(--dourado-claro); border-color: transparent; }
+.ajuda--lista { margin: 0 0 12px; }

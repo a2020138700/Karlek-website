@@ -35,7 +35,7 @@ require __DIR__ . '/includes/topo.php';
     </p>
     <p>
         <a href="<?= e(INSTAGRAM_URL) ?>" target="_blank" rel="noopener noreferrer" class="ligacao-icone">
-            <img src="<?= e(url('assets/img/instagram.svg')) ?>" alt="Instagram">
+            <img src="<?= e(url('assets/img/instagram.svg')) ?>" alt="Instagram" width="24" height="24">
             @karlek.pt
         </a>
     </p>

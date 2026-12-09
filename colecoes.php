@@ -22,7 +22,7 @@ require __DIR__ . '/includes/topo.php';
 <section class="lista-colecoes">
 <?php foreach ($colecoes as $c): ?>
     <a class="cartao-colecao" href="<?= e(url('colecao.php?id=' . (int) $c['id'])) ?>">
-        <img src="<?= e(foto_url($c['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($c['nome']) ?>" loading="lazy">
+        <img width="800" height="1200" src="<?= e(foto_url($c['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($c['nome']) ?>" loading="lazy">
         <div class="cartao-colecao__texto">
             <span class="etiqueta"><?= e($c['estacao']) ?></span>
             <h2><?= e($c['nome']) ?></h2>

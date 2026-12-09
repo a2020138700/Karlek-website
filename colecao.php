@@ -37,7 +37,7 @@ $pagina_ativa     = 'colecoes';
 require __DIR__ . '/includes/topo.php';
 ?>
 <section class="cab-colecao">
-    <img src="<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($colecao['nome']) ?>">
+    <img width="800" height="1200" src="<?= e(foto_url($colecao['foto_capa'], 'colecoes')) ?>" alt="Coleção <?= e($colecao['nome']) ?>">
     <div class="cab-colecao__texto">
         <span class="etiqueta"><?= e($colecao['estacao']) ?></span>
         <h1><?= e($colecao['nome']) ?></h1>
@@ -51,9 +51,9 @@ require __DIR__ . '/includes/topo.php';
 <?php foreach ($pecas as $peca): ?>
     <a class="peca" href="<?= e(url('peca.php?id=' . (int) $peca['id'])) ?>">
         <div class="peca__foto">
-            <img src="<?= e(foto_url($peca['capa'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
+            <img width="800" height="1200" src="<?= e(foto_url($peca['capa'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
 <?php if ($peca['segunda'] !== null): ?>
-            <img class="segunda" src="<?= e(foto_url($peca['segunda'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
+            <img width="800" height="1200" class="segunda" src="<?= e(foto_url($peca['segunda'])) ?>" alt="<?= e($peca['nome']) ?>" loading="lazy">
 <?php endif; ?>
         </div>
         <h2><?= e($peca['nome']) ?></h2>
