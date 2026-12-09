@@ -26,6 +26,9 @@ $itens_menu = [
 <?php if ($descricao_pagina !== ''): ?>
     <meta name="description" content="<?= e($descricao_pagina) ?>">
 <?php endif; ?>
+<?php if (!empty($precarregar_imagem)): ?>
+    <link rel="preload" as="image" href="<?= e($precarregar_imagem) ?>" fetchpriority="high">
+<?php endif; ?>
     <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/base.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/base.css') ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/site.css')) ?>?v=<?= (int) @filemtime(__DIR__ . '/../assets/css/site.css') ?>">
@@ -33,7 +36,7 @@ $itens_menu = [
 <body>
 <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo<?= $topo_transparente ? ' topo--transparente' : '' ?>">
-    <a href="<?= e(url('index.php')) ?>"><img src="<?= e(url('assets/img/karlek-nome.png')) ?>" alt="Kärlek" width="2172" height="724"></a>
+    <a href="<?= e(url('index.php')) ?>"><img src="<?= e(url('assets/img/karlek-nome.png')) ?>" alt="Kärlek" width="330" height="110"></a>
     <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span></button>
     <nav class="menu" id="menu-principal" aria-label="Menu principal">
 <?php foreach ($itens_menu as $chave => [$texto, $destino]): ?>

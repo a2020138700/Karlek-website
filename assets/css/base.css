@@ -17,6 +17,7 @@
   --texto: #2b2622;
   --suave: #6f655c;
   --dourado: #9a7b4f;
+  --dourado-texto: #7d6238; /* dourado mais escuro para texto: contraste 5:1 no fundo marfim */
   --dourado-claro: #e5d3b3;
   --fonte-titulo: 'Cormorant Garamond', Georgia, serif;
   --fonte-texto: 'Jost', Arial, sans-serif;

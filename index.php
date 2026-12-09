@@ -29,6 +29,7 @@ if ($colecao) {
 $titulo_pagina     = 'Início';
 $descricao_pagina  = 'Kärlek: moda feminina portuguesa. Elegância com alma portuguesa.';
 $pagina_ativa      = 'inicio';
+$precarregar_imagem = $colecao ? foto_url($colecao['foto_capa'], 'colecoes') : ''; // o herói é a maior imagem: descarrega-se logo
 $topo_transparente = (bool) $colecao; // só há herói por baixo do topo se existir coleção
 require __DIR__ . '/includes/topo.php';
 ?>
@@ -71,7 +72,7 @@ require __DIR__ . '/includes/topo.php';
 <?php endif; ?>
 
 <section class="seccao faixa-sobre">
-    <img class="monograma" src="<?= e(url('assets/img/logo-karlek.svg')) ?>" alt="">
+    <img class="monograma" src="<?= e(url('assets/img/logo-karlek.svg')) ?>" alt="" width="85" height="56">
     <span class="etiqueta">Sobre</span>
     <h2>Moda feminina com raízes no Soito</h2>
     <p>
