@@ -4,9 +4,9 @@ Site de apresentação da marca de moda portuguesa **Kärlek**, com uma área de
 administração onde a dona da marca gere as coleções, as peças e as fotografias.
 Projeto escolar feito em PHP "puro", HTML, CSS e SQLite (sem frameworks).
 
-**Disciplina:** Aplicações Web · **Docente:** Paulo Soares · **Trabalho individual**
-**Autor:** Pedro Soares de Marcos (nº 2020138700)
-**Repositório:** https://github.com/a2020138700/Karlek-php
+**Disciplina:** Aplicações Web · **Docente:** Paulo Soares · **Trabalho individual**  
+**Autor:** Pedro Soares de Marcos (nº 2020138700)  
+**Repositório:** https://github.com/a2020138700/Karlek-website
 
 ## Uso de inteligência artificial
 
@@ -44,7 +44,7 @@ sobre o site (marca, fotografias, funcionalidades e aspeto) são do autor.
 1. **Obter o projeto.** Clonar para dentro da pasta `www` do Laragon:
    ```
    cd C:\laragon\www
-   git clone https://github.com/a2020138700/Karlek-php.git karlek
+   git clone https://github.com/a2020138700/Karlek-website.git karlek
    ```
    (Se receber um ZIP, extrair para `C:\laragon\www\karlek`.
    A pasta pode ter outro nome, por exemplo `karlek-teste`; nesse caso o site
